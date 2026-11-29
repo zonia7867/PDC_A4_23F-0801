@@ -1,4 +1,4 @@
-"""Metrics engine: reads raw_timings.csv, writes metrics.csv, prints a table."""
+
 import csv
 from collections import defaultdict
 from pathlib import Path
@@ -63,14 +63,6 @@ def fit_line(xs, ys):
 
 
 def isoefficiency_report(rows):
-    """Bonus: estimate the n needed to keep E >= TARGET_E as p doubles.
-
-    Model: T_S = k*n and T_o = a + b*n, fitted for each p. Since
-    E = T_S / (T_S + T_o), E >= t requires n * ((1-t)*k - t*b) >= t*a.
-    """
-    lines = [f"Bonus: estimated problem size for E >= {TARGET_E} "
-             "(rough model fitted to measured data)"]
-    # Time per sample, taken from the largest n (least affected by timer noise)
     largest = max(rows, key=lambda r: r["n"])
     k = largest["T_S"] / largest["n"]
     previous = None
