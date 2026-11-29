@@ -1,4 +1,4 @@
-"""Run everything end to end: compile, run Q1 and Q2, time Q3, make metrics and plots."""
+
 import csv
 import re
 import shutil
@@ -16,7 +16,7 @@ RESULTS, FIGURES = ROOT / "results", ROOT / "figures"
 PROCS = [1, 2, 4, 8]
 SIZES = [10**6, 10**7, 10**8]
 REPEATS = 5
-TIMEOUT = 300  # seconds; a hang usually means deadlock
+TIMEOUT = 300  
 
 
 def run(cmd):
@@ -49,7 +49,7 @@ def compile_all():
 
 
 def by_rank(text):
-    """Sort lines by rank: MPI does not guarantee the order of printed output."""
+   
     lines = [ln for ln in text.splitlines() if ln.startswith("Process ")]
     return sorted(lines, key=lambda ln: int(re.match(r"Process (\d+)", ln).group(1)))
 
