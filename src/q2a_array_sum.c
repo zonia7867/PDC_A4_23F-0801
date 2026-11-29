@@ -95,8 +95,8 @@ int main(int argc, char **argv)
     }
 
     free(part);
-    free(arr); /* free(NULL) is safe on non-root ranks */
-    /* Shut down the MPI environment */
+    free(arr); 
+
     MPI_CHECK(MPI_Finalize());
     return EXIT_SUCCESS;
 }
