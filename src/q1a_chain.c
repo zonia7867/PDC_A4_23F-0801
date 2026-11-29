@@ -8,7 +8,6 @@
 #define TAG_12 11   /* message from P1 to P2 */
 #define TAG_23 12   /* message from P2 to P3 */
 
-/* Abort the whole job with a readable message if an MPI call fails. */
 #define MPI_CHECK(call)                                                   \
     do {                                                                  \
         int err_ = (call);                                                \
@@ -28,12 +27,11 @@ int main(int argc, char **argv)
 {
     int rank, size, x, received;
 
-    /* Start the MPI environment; must come before other communication calls */
     if (MPI_Init(&argc, &argv) != MPI_SUCCESS) {
         fprintf(stderr, "MPI_Init failed\n");
         return EXIT_FAILURE;
     }
-    /* Return error codes to us instead of crashing, so MPI_CHECK can report them */
+
     MPI_CHECK(MPI_Comm_set_errhandler(MPI_COMM_WORLD, MPI_ERRORS_RETURN));
     /* Get this process's ID */
     MPI_CHECK(MPI_Comm_rank(MPI_COMM_WORLD, &rank));
@@ -44,7 +42,7 @@ int main(int argc, char **argv)
         if (rank == 0)
             fprintf(stderr, "Error: run with exactly %d processes (got %d)\n",
                     REQUIRED_PROCS, size);
-        /* Shut MPI down cleanly before exiting with failure */
+        
         MPI_Finalize();
         return EXIT_FAILURE;
     }
