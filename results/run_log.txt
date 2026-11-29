@@ -1,0 +1,190 @@
+compiled q1a_chain.c
+compiled q1b_ring.c
+compiled q1c_alltoall.c
+compiled q2a_array_sum.c
+compiled q2b_prime_count.c
+compiled q2c_matvec.c
+compiled q3_parallel.c
+compiled q3_serial.c
+
+=== 1A, p=4 ===
+Process 0: initialized x = 42, sent 42 to P1
+Process 1: received 42 from P0, sent 84 to P2
+Process 2: received 84 from P1, sent 94 to P3
+Process 3: received 94 from P2, final value = 94
+
+=== 1B blocking, p=4 ===
+Process 0: sent 0 to P1, received 3 from P3
+Process 1: sent 1 to P2, received 0 from P0
+Process 2: sent 2 to P3, received 1 from P1
+Process 3: sent 3 to P0, received 2 from P2
+
+=== 1B non-blocking, p=4 ===
+Process 0: sent 0 to P1, received 3 from P3
+Process 1: sent 1 to P2, received 0 from P0
+Process 2: sent 2 to P3, received 1 from P1
+Process 3: sent 3 to P0, received 2 from P2
+check: both versions match for p=4
+
+=== 1B blocking, p=6 ===
+Process 0: sent 0 to P1, received 5 from P5
+Process 1: sent 1 to P2, received 0 from P0
+Process 2: sent 2 to P3, received 1 from P1
+Process 3: sent 3 to P4, received 2 from P2
+Process 4: sent 4 to P5, received 3 from P3
+Process 5: sent 5 to P0, received 4 from P4
+
+=== 1B non-blocking, p=6 ===
+Process 0: sent 0 to P1, received 5 from P5
+Process 1: sent 1 to P2, received 0 from P0
+Process 2: sent 2 to P3, received 1 from P1
+Process 3: sent 3 to P4, received 2 from P2
+Process 4: sent 4 to P5, received 3 from P3
+Process 5: sent 5 to P0, received 4 from P4
+check: both versions match for p=6
+
+=== 1C, p=3 ===
+Process 0: recv_buf = [0, 10, 20]  verification: PASSED
+Process 1: recv_buf = [1, 11, 21]  verification: PASSED
+Process 2: recv_buf = [2, 12, 22]  verification: PASSED
+
+=== 2A, p=1 ===
+Processes: 1, N = 1000000
+Global sum   = 500000500000
+Expected sum = 500000500000
+Verification: PASS
+Elapsed time = 0.005676 seconds
+
+=== 2A, p=2 ===
+Processes: 2, N = 1000000
+Global sum   = 500000500000
+Expected sum = 500000500000
+Verification: PASS
+Elapsed time = 0.008108 seconds
+
+=== 2A, p=4 ===
+Processes: 4, N = 1000000
+Global sum   = 500000500000
+Expected sum = 500000500000
+Verification: PASS
+Elapsed time = 0.002544 seconds
+
+=== 2B, p=4 ===
+Process 0 [2, 25000]: local count = 2762
+Process 1 [25001, 49999]: local count = 2371
+Process 2 [50000, 74998]: local count = 2260
+Process 3 [74999, 100000]: local count = 2199
+Total primes between 2 and 100000: 9592
+Verification (known count 9592): PASS
+
+=== 2C, p=2 ===
+Processes: 2, rows per process: 4
+Parallel y = [168, 204, 240, 276, 312, 348, 384, 420]
+Serial   y = [168, 204, 240, 276, 312, 348, 384, 420]
+Verification: PASS
+
+=== 2C, p=4 ===
+Processes: 4, rows per process: 2
+Parallel y = [168, 204, 240, 276, 312, 348, 384, 420]
+Serial   y = [168, 204, 240, 276, 312, 348, 384, 420]
+Verification: PASS
+mc_pi_serial    n=1000000    p=1 run=1 time=0.006432s
+mc_pi_serial    n=1000000    p=1 run=2 time=0.008177s
+mc_pi_serial    n=1000000    p=1 run=3 time=0.004133s
+mc_pi_serial    n=1000000    p=1 run=4 time=0.004172s
+mc_pi_serial    n=1000000    p=1 run=5 time=0.004122s
+mc_pi_parallel  n=1000000    p=1 run=1 time=0.009047s
+mc_pi_parallel  n=1000000    p=1 run=2 time=0.006908s
+mc_pi_parallel  n=1000000    p=1 run=3 time=0.009680s
+mc_pi_parallel  n=1000000    p=1 run=4 time=0.009543s
+mc_pi_parallel  n=1000000    p=1 run=5 time=0.004780s
+mc_pi_parallel  n=1000000    p=2 run=1 time=0.007593s
+mc_pi_parallel  n=1000000    p=2 run=2 time=0.004684s
+mc_pi_parallel  n=1000000    p=2 run=3 time=0.004607s
+mc_pi_parallel  n=1000000    p=2 run=4 time=0.005932s
+mc_pi_parallel  n=1000000    p=2 run=5 time=0.004032s
+mc_pi_parallel  n=1000000    p=4 run=1 time=0.003146s
+mc_pi_parallel  n=1000000    p=4 run=2 time=0.002661s
+mc_pi_parallel  n=1000000    p=4 run=3 time=0.003961s
+mc_pi_parallel  n=1000000    p=4 run=4 time=0.005564s
+mc_pi_parallel  n=1000000    p=4 run=5 time=0.002346s
+mc_pi_parallel  n=1000000    p=8 run=1 time=0.002564s
+mc_pi_parallel  n=1000000    p=8 run=2 time=0.001804s
+mc_pi_parallel  n=1000000    p=8 run=3 time=0.002858s
+mc_pi_parallel  n=1000000    p=8 run=4 time=0.004335s
+mc_pi_parallel  n=1000000    p=8 run=5 time=0.002268s
+mc_pi_serial    n=10000000   p=1 run=1 time=0.090307s
+mc_pi_serial    n=10000000   p=1 run=2 time=0.072028s
+mc_pi_serial    n=10000000   p=1 run=3 time=0.077729s
+mc_pi_serial    n=10000000   p=1 run=4 time=0.061312s
+mc_pi_serial    n=10000000   p=1 run=5 time=0.064601s
+mc_pi_parallel  n=10000000   p=1 run=1 time=0.053061s
+mc_pi_parallel  n=10000000   p=1 run=2 time=0.049342s
+mc_pi_parallel  n=10000000   p=1 run=3 time=0.047853s
+mc_pi_parallel  n=10000000   p=1 run=4 time=0.057663s
+mc_pi_parallel  n=10000000   p=1 run=5 time=0.048860s
+mc_pi_parallel  n=10000000   p=2 run=1 time=0.044860s
+mc_pi_parallel  n=10000000   p=2 run=2 time=0.066289s
+mc_pi_parallel  n=10000000   p=2 run=3 time=0.065231s
+mc_pi_parallel  n=10000000   p=2 run=4 time=0.073676s
+mc_pi_parallel  n=10000000   p=2 run=5 time=0.042462s
+mc_pi_parallel  n=10000000   p=4 run=1 time=0.025759s
+mc_pi_parallel  n=10000000   p=4 run=2 time=0.038569s
+mc_pi_parallel  n=10000000   p=4 run=3 time=0.047500s
+mc_pi_parallel  n=10000000   p=4 run=4 time=0.024504s
+mc_pi_parallel  n=10000000   p=4 run=5 time=0.023804s
+mc_pi_parallel  n=10000000   p=8 run=1 time=0.028850s
+mc_pi_parallel  n=10000000   p=8 run=2 time=0.025792s
+mc_pi_parallel  n=10000000   p=8 run=3 time=0.023820s
+mc_pi_parallel  n=10000000   p=8 run=4 time=0.021514s
+mc_pi_parallel  n=10000000   p=8 run=5 time=0.029280s
+mc_pi_serial    n=100000000  p=1 run=1 time=0.560094s
+mc_pi_serial    n=100000000  p=1 run=2 time=0.458294s
+mc_pi_serial    n=100000000  p=1 run=3 time=0.654022s
+mc_pi_serial    n=100000000  p=1 run=4 time=0.748865s
+mc_pi_serial    n=100000000  p=1 run=5 time=0.696479s
+mc_pi_parallel  n=100000000  p=1 run=1 time=0.636862s
+mc_pi_parallel  n=100000000  p=1 run=2 time=0.543926s
+mc_pi_parallel  n=100000000  p=1 run=3 time=0.617964s
+mc_pi_parallel  n=100000000  p=1 run=4 time=0.486300s
+mc_pi_parallel  n=100000000  p=1 run=5 time=0.611943s
+mc_pi_parallel  n=100000000  p=2 run=1 time=0.312084s
+mc_pi_parallel  n=100000000  p=2 run=2 time=0.365883s
+mc_pi_parallel  n=100000000  p=2 run=3 time=0.334897s
+mc_pi_parallel  n=100000000  p=2 run=4 time=0.351971s
+mc_pi_parallel  n=100000000  p=2 run=5 time=0.303229s
+mc_pi_parallel  n=100000000  p=4 run=1 time=0.216115s
+mc_pi_parallel  n=100000000  p=4 run=2 time=0.222663s
+mc_pi_parallel  n=100000000  p=4 run=3 time=0.237093s
+mc_pi_parallel  n=100000000  p=4 run=4 time=0.212583s
+mc_pi_parallel  n=100000000  p=4 run=5 time=0.241167s
+mc_pi_parallel  n=100000000  p=8 run=1 time=0.163266s
+mc_pi_parallel  n=100000000  p=8 run=2 time=0.153565s
+mc_pi_parallel  n=100000000  p=8 run=3 time=0.189777s
+mc_pi_parallel  n=100000000  p=8 run=4 time=0.159400s
+mc_pi_parallel  n=100000000  p=8 run=5 time=0.159406s
+
+         n  p     T_S(s)     T_P(s)       S       E       C(s)     T_o(s)        f
+----------------------------------------------------------------------------------
+   1000000  1   0.004172   0.009047   0.461   0.461   0.009047   0.004875       NA
+   1000000  2   0.004172   0.004684   0.891   0.445   0.009367   0.005195   1.2452
+   1000000  4   0.004172   0.003146   1.326   0.332   0.012584   0.008412   0.6721
+   1000000  8   0.004172   0.002564   1.627   0.203   0.020510   0.016338   0.5594
+  10000000  1   0.072028   0.049342   1.460   1.460   0.049342  -0.022685       NA
+  10000000  2   0.072028   0.065231   1.104   0.552   0.130463   0.058435   0.8113
+  10000000  4   0.072028   0.025759   2.796   0.699   0.103035   0.031007   0.1435
+  10000000  8   0.072028   0.025792   2.793   0.349   0.206332   0.134305   0.2664
+ 100000000  1   0.654022   0.611943   1.069   1.069   0.611943  -0.042079       NA
+ 100000000  2   0.654022   0.334897   1.953   0.976   0.669793   0.015771   0.0241
+ 100000000  4   0.654022   0.222663   2.937   0.734   0.890653   0.236630   0.1206
+ 100000000  8   0.654022   0.159406   4.103   0.513   1.275252   0.621230   0.1357
+
+Bonus: estimated problem size for E >= 0.6 (rough model fitted to measured data)
+  p=2: estimated minimum n = 6.96e+06
+       measured: n=1e+06: E=0.45, n=1e+07: E=0.55, n=1e+08: E=0.98
+  p=4: estimated minimum n = 3.41e+06, 0.49x the previous p
+       measured: n=1e+06: E=0.33, n=1e+07: E=0.70, n=1e+08: E=0.73
+  p=8: model predicts the target is not reached by increasing n (overhead grows about as fast as the work)
+       measured: n=1e+06: E=0.20, n=1e+07: E=0.35, n=1e+08: E=0.51
+
+Done. See results/ and figures/.

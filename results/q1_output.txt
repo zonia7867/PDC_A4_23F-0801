@@ -1,0 +1,39 @@
+
+=== 1A, p=4 ===
+Process 0: initialized x = 42, sent 42 to P1
+Process 1: received 42 from P0, sent 84 to P2
+Process 2: received 84 from P1, sent 94 to P3
+Process 3: received 94 from P2, final value = 94
+
+=== 1B blocking, p=4 ===
+Process 0: sent 0 to P1, received 3 from P3
+Process 1: sent 1 to P2, received 0 from P0
+Process 2: sent 2 to P3, received 1 from P1
+Process 3: sent 3 to P0, received 2 from P2
+
+=== 1B non-blocking, p=4 ===
+Process 0: sent 0 to P1, received 3 from P3
+Process 1: sent 1 to P2, received 0 from P0
+Process 2: sent 2 to P3, received 1 from P1
+Process 3: sent 3 to P0, received 2 from P2
+
+=== 1B blocking, p=6 ===
+Process 0: sent 0 to P1, received 5 from P5
+Process 1: sent 1 to P2, received 0 from P0
+Process 2: sent 2 to P3, received 1 from P1
+Process 3: sent 3 to P4, received 2 from P2
+Process 4: sent 4 to P5, received 3 from P3
+Process 5: sent 5 to P0, received 4 from P4
+
+=== 1B non-blocking, p=6 ===
+Process 0: sent 0 to P1, received 5 from P5
+Process 1: sent 1 to P2, received 0 from P0
+Process 2: sent 2 to P3, received 1 from P1
+Process 3: sent 3 to P4, received 2 from P2
+Process 4: sent 4 to P5, received 3 from P3
+Process 5: sent 5 to P0, received 4 from P4
+
+=== 1C, p=3 ===
+Process 0: recv_buf = [0, 10, 20]  verification: PASSED
+Process 1: recv_buf = [1, 11, 21]  verification: PASSED
+Process 2: recv_buf = [2, 12, 22]  verification: PASSED

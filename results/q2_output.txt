@@ -1,0 +1,41 @@
+
+=== 2A, p=1 ===
+Processes: 1, N = 1000000
+Global sum   = 500000500000
+Expected sum = 500000500000
+Verification: PASS
+Elapsed time = 0.005676 seconds
+
+=== 2A, p=2 ===
+Processes: 2, N = 1000000
+Global sum   = 500000500000
+Expected sum = 500000500000
+Verification: PASS
+Elapsed time = 0.008108 seconds
+
+=== 2A, p=4 ===
+Processes: 4, N = 1000000
+Global sum   = 500000500000
+Expected sum = 500000500000
+Verification: PASS
+Elapsed time = 0.002544 seconds
+
+=== 2B, p=4 ===
+Process 0 [2, 25000]: local count = 2762
+Process 1 [25001, 49999]: local count = 2371
+Process 2 [50000, 74998]: local count = 2260
+Process 3 [74999, 100000]: local count = 2199
+Total primes between 2 and 100000: 9592
+Verification (known count 9592): PASS
+
+=== 2C, p=2 ===
+Processes: 2, rows per process: 4
+Parallel y = [168, 204, 240, 276, 312, 348, 384, 420]
+Serial   y = [168, 204, 240, 276, 312, 348, 384, 420]
+Verification: PASS
+
+=== 2C, p=4 ===
+Processes: 4, rows per process: 2
+Parallel y = [168, 204, 240, 276, 312, 348, 384, 420]
+Serial   y = [168, 204, 240, 276, 312, 348, 384, 420]
+Verification: PASS
